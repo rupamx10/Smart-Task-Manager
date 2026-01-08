@@ -1,0 +1,230 @@
+:root{
+  --primary-gradient: linear-gradient(90deg,#4e54c8,#4dc97c);
+  --surface-color:#fefeff;
+  --bg-color:#f4f6fa;
+  --border-color:#d9e7ff;
+  --shadow-color:rgba(0,0,0,0.08);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:var(--bg-color);
+  font-family:'Segoe UI',sans-serif;
+  color:#222;
+}
+
+.app-container{
+  max-width:840px;
+  margin:2rem auto;
+  padding:2rem;
+  background:var(--surface-color);
+  border-radius:12px;
+  box-shadow:0 6px 20px var(--shadow-color);
+}
+
+header{
+  display:flex;
+  justify-content:space-between;
+  padding-bottom:0.7rem;
+  border-bottom:2px solid var(--border-color);
+}
+
+h1{
+  background:var(--primary-gradient);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  font-size:2rem;
+}
+
+.user-section{display:flex;align-items:center;gap:1rem;}
+.rewards-display{
+  background:#fff9d6;
+  border:1px solid #ffe27a;
+  padding:0.2rem 0.7rem;
+  border-radius:8px;
+  color:#e3a300;
+  font-weight:bold;
+}
+
+.task-input-section .input-group{
+  display:flex;
+  gap:0.6rem;
+  flex-wrap:wrap;
+  margin-bottom:1rem;
+}
+
+.input-group input,
+.input-group select{
+  padding:0.45rem 0.7rem;
+  border-radius:6px;
+  border:1px solid var(--border-color);
+  background:#fff;
+}
+
+.add-btn{
+  padding:0.45rem 1rem;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  background:var(--primary-gradient);
+  color:#fff;
+}
+
+.filter-group{
+  display:flex;
+  gap:0.6rem;
+  flex-wrap:wrap;
+  margin-bottom:1rem;
+}
+
+#toggleCompletedBtn{
+  padding:0.45rem 1rem;
+  border:none;
+  color:#fff;
+  border-radius:6px;
+  background:var(--primary-gradient);
+  cursor:pointer;
+}
+
+.stats-group{
+  display:flex;
+  flex-wrap:wrap;
+  gap:1.2rem;
+}
+
+.stat-item{
+  min-width:110px;
+  background:#fff;
+  padding:0.7rem 1rem;
+  border-radius:7px;
+  border:1px solid var(--border-color);
+}
+
+.task-list{list-style:none;margin-top:1rem;}
+
+.task-item{
+  display:flex;
+  justify-content:space-between;
+  padding:1rem;
+  background:#fff;
+  border-radius:8px;
+  border:1px solid var(--border-color);
+  box-shadow:0 2px 5px var(--shadow-color);
+  margin-bottom:0.9rem;
+}
+
+.task-item.completed{opacity:0.7;text-decoration:line-through;background:#e6f7e6;}
+.task-item.important{border:2px solid gold;background:#fffbe8;}
+.task-item.due-soon{border:2px solid #ff9966;}
+
+.task-text{font-size:1.1rem;font-weight:500;}
+
+.task-buttons button{
+  border:none;
+  padding:0.3rem 0.6rem;
+  cursor:pointer;
+  background:none;
+}
+
+.task-buttons button:hover{
+  background:#f3f6ff;
+  border-radius:6px;
+}
+
+.ai-assistant-section{
+  margin-top:1.5rem;
+  padding:1rem;
+  border-radius:8px;
+  border:1px solid var(--border-color);
+}
+
+.ai-header{
+  display:flex;
+  align-items:center;
+  gap:1rem;
+}
+
+.ai-header h2{
+  background:var(--primary-gradient);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.ai-status{
+  background:#39db5a;
+  color:#fff;
+  padding:0.2rem 0.7rem;
+  border-radius:8px;
+  font-weight:bold;
+}
+
+.chat-log{
+  background:#f9faff;
+  border:1px solid var(--border-color);
+  height:200px;
+  overflow-y:auto;
+  padding:1rem;
+  border-radius:8px;
+  margin-bottom:0.8rem;
+}
+
+.chat-message{
+  padding:0.7rem;
+  border-radius:8px;
+  margin-bottom:1rem;
+}
+
+.chat-message.user{
+  background:var(--primary-gradient);
+  color:#fff;
+  margin-left:2rem;
+}
+
+.chat-message.assistant{
+  background:#fff;
+  border:1px solid var(--border-color);
+  margin-right:2rem;
+}
+
+.chat-input-group{
+  display:flex;
+  gap:0.6rem;
+}
+
+#aiInput{
+  flex:1;
+  padding:0.45rem;
+  border-radius:6px;
+  border:1px solid var(--border-color);
+}
+
+.send-btn{
+  padding:0.45rem 1rem;
+  border:none;
+  background:var(--primary-gradient);
+  color:#fff;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+#voiceListenBtn{
+  padding:0.45rem 0.8rem;
+  border-radius:6px;
+  border:1px solid var(--border-color);
+  cursor:pointer;
+}
+
+.suggestion-chips{
+  margin-top:1rem;
+  display:flex;
+  gap:0.6rem;
+  flex-wrap:wrap;
+}
+
+.suggestion-chips span{
+  background:var(--primary-gradient);
+  color:#fff;
+  padding:0.35rem 1rem;
+  border-radius:16px;
+  cursor:pointer;
+}

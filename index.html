@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI-Powered Todo App - Siya Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    
+    <header>
+      <div class="user-section">
+        <div class="user-info">
+          <span class="user-avatar">👤</span>
+          <span id="currentUser">rupamx10</span>
+          <span id="currentDateTime">2025-05-01 19:36:00</span>
+          <span class="rewards-display">🏅 Rewards: <span id="rewardsCount">0</span></span>
+        </div>
+      </div>
+      <h1>📝 Smart Task Manager</h1>
+    </header>
+
+    <main class="main-content">
+
+      <!-- Task Input -->
+      <section class="task-input-section">
+        <div class="input-group">
+          <input type="text" id="taskInput" placeholder="Enter a new task..." />
+          <input type="date" id="dateInput" />
+          <input type="time" id="reminderTimeInput" />
+          <select id="priorityInput">
+            <option value="low">Low Priority</option>
+            <option value="medium">Medium Priority</option>
+            <option value="high">High Priority</option>
+          </select>
+          <button onclick="addTask()" class="add-btn">Add Task</button>
+        </div>
+      </section>
+
+      <!-- Filter -->
+      <section class="filter-section">
+        <div class="filter-group">
+          <input type="text" id="searchInput" placeholder="Search tasks..." oninput="renderTasks()" />
+          <select id="priorityFilter" onchange="renderTasks()">
+            <option value="all">All</option>
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+          <button id="toggleCompletedBtn" onclick="toggleCompletedTasks()">Hide Completed</button>
+        </div>
+      </section>
+
+      <!-- Stats -->
+      <section class="stats-section">
+        <div class="stats-group">
+          <div class="stat-item"><span class="stat-label">Total</span><span id="totalTasks">0</span></div>
+          <div class="stat-item"><span class="stat-label">Completed</span><span id="completedTasks">0</span></div>
+          <div class="stat-item"><span class="stat-label">Pending</span><span id="pendingTasks">0</span></div>
+          <div class="stat-item"><span class="stat-label">Important</span><span id="importantTasks">0</span></div>
+        </div>
+      </section>
+
+      <!-- AI Assistant -->
+      <section class="ai-assistant-section">
+        <div class="ai-header">
+          <h2>🤖 Siya (AI Assistant)</h2>
+          <span class="ai-status">Online</span>
+        </div>
+
+        <div class="chat-container">
+          <div id="chatLog" class="chat-log"></div>
+
+          <div class="chat-input-group">
+            <input type="text" id="aiInput" placeholder="Ask Siya anything..." />
+            <button id="voiceListenBtn">🎤</button>
+            <button onclick="handleAIChat()" class="send-btn">Send</button>
+          </div>
+
+          <div class="suggestion-chips">
+            <span onclick="applySuggestion('Show my tasks for today')">Today's Tasks</span>
+            <span onclick="applySuggestion('Analyze my productivity')">Analyze Tasks</span>
+            <span onclick="applySuggestion('Give me suggestions')">Get Help</span>
+            <span onclick="applySuggestion('Who made you?')">Who made you?</span>
+            <span onclick="applySuggestion('Sing a song')">Sing a song</span>
+            <span onclick="applySuggestion('Tell me a joke')">Tell me a joke</span>
+          </div>
+
+          
+
+        </div>
+      </section>
+
+
+      <!-- Task List -->
+      <section>
+        <ul id="taskList" class="task-list"></ul>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Sounds -->
+  <audio id="reminderSound" src="https://cdn.pixabay.com/audio/2022/07/26/audio_124bfa5bfe.mp3"></audio>
+  <audio id="completeSound" src="https://cdn.pixabay.com/audio/2022/03/15/audio_113b6d7e0f.mp3"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
